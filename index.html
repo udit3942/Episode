@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+    <meta charset='UTF-8'/>
+    <meta content='width=device-width, initial-scale=1, user-scalable=no' name='viewport'/>
+    <b:include data='blog' name='all-head-content'/>
+    <title><data:blog.pageTitle/></title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+
+    <b:skin><![CDATA[
+    /* --- POWERFUL CSS OVERRIDE --- */
+    /* Hum Blogger ke har default element ko chhipa denge */
+    body > .navbar, #header-wrapper, .header-inner, .tabs-inner, .main-inner, .column-center-inner, .blog-posts, .post-footer, .blog-pager, #footer-wrapper, .sidebar {
+        display: none !important;
+    }
+    
+    /* Hum apne app container ko poori screen par faila denge */
+    #app-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow-y: auto; /* Agar content lamba ho to scroll kar sakein */
+        background-color: #f1f3f6; /* Ye hamare app ka background color hai */
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    /* --- AAPKE APPLICATION KA POORA CSS --- */
+    :root{--primary-color:#0088cc;--secondary-color:#f1f3f6;--text-color:#222;--bg-color:#fff;--card-shadow:0 4px 12px rgba(0,0,0,.1);--danger-color:#d9534f}
+    body{font-family:'Poppins',sans-serif;color:var(--text-color);}
+    .container{max-width:900px;margin:0 auto}
+    .header{text-align:center;margin-bottom:25px}
+    .header h1{color:var(--primary-color);margin:0}
+    #fileGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+    .card{background:var(--bg-color);border-radius:12px;box-shadow:var(--card-shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+    .card:hover{transform:translateY(-5px);box-shadow:0 8px 16px rgba(0,0,0,.15)}
+    .card-img{width:100%;height:180px;object-fit:cover}
+    .card-body{padding:15px;flex-grow:1;display:flex;flex-direction:column}
+    .card-title{font-size:1.1em;font-weight:600;margin:0 0 15px;flex-grow:1}
+    .download-btn{width:100%;padding:12px;border:none;border-radius:8px;background-color:var(--primary-color);color:#fff;font-size:16px;font-weight:500;cursor:pointer;transition:background-color .3s}
+    .download-btn:hover{background-color:#0077b3}
+    #admin-panel{display:none}
+    #admin-panel .container{background:var(--bg-color);padding:25px;border-radius:12px;box-shadow:var(--card-shadow)}
+    #admin-panel h1,#admin-panel h2{color:var(--primary-color);text-align:center;border-bottom:2px solid var(--secondary-color);padding-bottom:10px;margin-bottom:20px}
+    .form-group{margin-bottom:15px}
+    .form-group label{display:block;margin-bottom:5px;font-weight:500}
+    .form-group input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;transition:border-color .3s}
+    .form-group input:focus{border-color:var(--primary-color);outline:0}
+    .btn{display:block;width:100%;padding:12px;border:none;border-radius:8px;background-color:var(--primary-color);color:#fff;font-size:16px;font-weight:600;cursor:pointer;transition:background-color .3s;margin-top:10px}
+    .btn:hover{background-color:#357abd}
+    .file-list{margin-top:30px}
+    .file-item{display:flex;align-items:center;justify-content:space-between;background:#fafafa;padding:15px;border-radius:8px;margin-bottom:10px;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+    .file-info{display:flex;align-items:center;gap:15px}
+    .file-info img{width:50px;height:50px;object-fit:cover;border-radius:6px}
+    .file-title{font-weight:500}
+    .delete-btn{background-color:var(--danger-color);color:#fff;border:none;padding:8px 15px;border-radius:6px;cursor:pointer}
+    #loader{text-align:center;padding:40px;font-size:18px;color:#555}
+    #admin-access{text-align:center;margin-top:30px;font-size:14px;color:#777;cursor:pointer}
+    .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:flex;justify-content:center;align-items:center;z-index:1000;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+    .modal-overlay.active{opacity:1;visibility:visible}
+    .modal-content{background:#fff;padding:30px;border-radius:12px;text-align:center;max-width:90%;width:350px;transform:scale(.9);transition:transform .3s}
+    .modal-overlay.active .modal-content{transform:scale(1)}
+    .modal-content h3{margin-top:0;color:var(--primary-color)}
+    .modal-content p{margin-bottom:20px;font-size:16px}
+    #adCounter{font-weight:600;font-size:1.2em}
+    #watchAdBtn{display:inline-block;padding:12px 25px;font-size:16px;cursor:pointer;border-radius:8px;border:none;color:#fff;background-color:#28a745;transition:background-color .3s}
+    #watchAdBtn:disabled{background-color:#999;cursor:not-allowed}
+    #closeModalBtn{position:fixed;top:10px;right:15px;font-size:24px;border:none;background:0 0;cursor:pointer; z-index: 1001;}
+    ]]></b:skin>
+</head>
+<body>
+    <!-- Hum yahan Blogger ke zaroori tags daal rahe hain taaki theme save ho jaye, lekin CSS inko chhipa degi -->
+    <b:section class='main' id='main' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+            <b:includable id='main'/>
+        </b:widget>
+    </b:section>
+    
+    <!-- === AAPKA ASLI APPLICATION CODE AB YAHA SE SHURU HOTA HAI === -->
+    <div id='app-container'>
+        <div id="user-panel">
+            <div class="container">
+                <div class="header"><h1>Available Files</h1></div>
+                <div id="loader">Loading files...</div>
+                <div id="fileGrid"></div>
+                <div id="admin-access">Admin Login</div>
+            </div>
+        </div>
+
+        <div id="admin-panel">
+            <div class="container">
+                <h1>Admin Panel</h1>
+                <form id="uploadForm">
+                    <div class="form-group"><label for="title">Title</label><input type="text" id="title" placeholder="File ka title daalein" required="true" /></div>
+                    <div class="form-group"><label for="imageUrl">Image Link</label><input type="url" id="imageUrl" placeholder="Image ka URL paste karein" required="true" /></div>
+                    <div class="form-group"><label for="downloadUrl">File Download Link</label><input type="url" id="downloadUrl" placeholder="Download link paste karein" required="true" /></div>
+                    <button type="submit" class="btn">Upload File</button>
+                </form>
+                <div class="file-list">
+                    <h2>Uploaded Files</h2>
+                    <div id="fileListContainer"></div>
+                </div>
+                <button id="back-to-user-view-btn" class="btn" style="background-color:#777; margin-top:20px;">Back to User View</button>
+            </div>
+        </div>
+
+        <div id="adModal" class="modal-overlay">
+            <div class="modal-content">
+                <button id="closeModalBtn">&times;</button>
+                <h3>Download Unlock Karein</h3>
+                <p>File download karne ke liye, कृपया neeche diye gaye button par 2 baar click karein (kuch seconds ke anataral par).</p>
+                <p>Clicks: <span id="adCounter">0/2</span></p>
+                <button id="watchAdBtn">Unlock Step (1/2)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src='//libtl.com/sdk.js' data-zone='9770390' data-sdk='show_9770390'></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+    
+    <script type="text/javascript">
+    //<![CDATA[
+    document.addEventListener('DOMContentLoaded',function(){const e={apiKey:"AIzaSyC9-1AoQoB3h0JWMMywad5XV9TNUGKVoh8",authDomain:"ai-apps-135ee.firebaseapp.com",projectId:"ai-apps-135ee",storageBucket:"ai-apps-135ee.firebasestorage.app",messagingSenderId:"1087340519461",appId:"1:1087340519461:web:5ba31382a8153e88a15fcc",measurementId:"G-05PYTLB1RX"},t="admin123";firebase.apps.length||firebase.initializeApp(e);const n=firebase.database(),a=n.ref("files"),d=document.getElementById("user-panel"),o=document.getElementById("admin-panel"),i=document.getElementById("loader"),l=document.getElementById("fileGrid"),r=document.getElementById("adModal"),s=document.getElementById("closeModalBtn"),c=document.getElementById("watchAdBtn"),u=document.getElementById("adCounter"),m=document.getElementById("uploadForm"),p=document.getElementById("title"),f=document.getElementById("imageUrl"),g=document.getElementById("downloadUrl"),h=document.getElementById("fileListContainer"),v=document.getElementById("admin-access"),y=document.getElementById("back-to-user-view-btn");let b={requiredViews:2,currentViews:0,downloadUrl:null};v.addEventListener("click",()=>{const e=prompt("Admin Password Daalein:");e===t?(d.style.display="none",o.style.display="block"):e&&alert("Galat Password!")}),y.addEventListener("click",()=>{o.style.display="none",d.style.display="block"}),a.orderByChild("timestamp").on("value",e=>{l.innerHTML="",h.innerHTML="",i.style.display="none",e.exists()?(filesArray=[],e.forEach(e=>{filesArray.push({key:e.key,...e.val()})}),filesArray.reverse().forEach(e=>{const t=document.createElement("div");t.className="card",t.innerHTML=`<img src="${e.imageUrl}" alt="${e.title}" class="card-img"/><div class="card-body"><h3 class="card-title">${e.title}</h3><button class="download-btn" data-url="${e.downloadUrl}">Download</button></div>`,l.appendChild(t);const n=document.createElement("div");n.className="file-item",n.innerHTML=`<div class="file-info"><img src="${e.imageUrl}" alt="${e.title}"/><span class="file-title">${e.title}</span></div><button class="delete-btn" data-key="${e.key}">Delete</button>`,h.appendChild(n)})):(l.innerHTML="<p>Koi file available nahi hai.</p>",h.innerHTML="<p>Abhi tak koi file upload nahi hui hai.</p>")}),m.addEventListener("submit",e=>{e.preventDefault();const t=a.push();t.set({title:p.value.trim(),imageUrl:f.value.trim(),downloadUrl:g.value.trim(),timestamp:firebase.database.ServerValue.TIMESTAMP}).then(()=>{alert("File safaltapoorvak upload ho gayi!"),m.reset()}).catch(e=>alert("Error: "+e.message))}),h.addEventListener("click",e=>{if(e.target.classList.contains("delete-btn")){const t=e.target.getAttribute("data-key");confirm("Kya aap sach me is file ko delete karna chahte hain?")&&a.child(t).remove()}}),l.addEventListener("click",function(e){e.target.classList.contains("download-btn")&&(b.downloadUrl=e.target.dataset.url,b.currentViews=0,w(),r.classList.add("active"))}),s.addEventListener("click",()=>r.classList.remove("active")),r.addEventListener("click",e=>{e.target===r&&r.classList.remove("active")}),c.addEventListener("click",()=>{"function"==typeof sdk_show_9770390&&sdk_show_9770390(),c.disabled=!0,c.textContent="Intezar Karein...",setTimeout(()=>{b.currentViews++,w(),b.currentViews>=b.requiredViews?(alert("Download unlocked! File ab download ho jayegi."),r.classList.remove("active"),window.open(b.downloadUrl,"_blank")):c.disabled=!1},3e3)});function w(){u.textContent=`${b.currentViews}/${b.requiredViews}`;const e=b.currentViews+1;c.textContent=b.currentViews>=b.requiredViews?"Link Prapt Karein":`Unlock Step (${e}/${b.requiredViews})`}});
+    //]]>
+    </script>
+</body>
+</html>
